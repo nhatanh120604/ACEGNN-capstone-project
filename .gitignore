@@ -1,0 +1,17 @@
+
+# Ignore heavy CSV/Numpy datasets but KEEP python scripts inside Data!
+data/raw_data/
+
+# Ignore outputs & heavy logs
+outputs/
+
+# Ignore Python caches & artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# OS and IDE specifics
+.DS_Store
+.vscode/
+.idea/
+.ipynb_checkpoints/

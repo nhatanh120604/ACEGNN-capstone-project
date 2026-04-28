@@ -1,0 +1,20 @@
+# Target dataset objective and general parameters
+name: BBBP # Choose dataset: BACE, BBBP, HIV, Lipophilicity, ESOL, ClinTox, SIDER, Tox_21
+out_path: ./outputs # Output path for training logs and checkpoints
+type_split: scaffolds # Split strategy ('random' or 'scaffolds')
+epochs: 25 # Total number of training epochs
+patience: 12 # Early stopping patience
+batch_size: 64 # Batch size per iteration
+num_workers: 8 # Dataloader workers
+learning_rate: 0.001 # Adam optimizer learning rate
+seed: 0 # Random seed for reproducibility
+
+# Architecture Definition
+model: ace # Network architecture: 'ace'
+max_hop: 16 # Hop distance limit for Echo message aggregation branch
+hidden_dim: 64 # Dimensionality of the projected node embeddings
+use_echo: true # Enable Echo tracking branches
+use_role: true # Compute and embed dynamic structural node roles
+learnable_decay: true # Explicit learnable exponential distance-decay coefficient
+layers: [2, 2] # Number of Message Passing blocks per stage segment
+filt_sizes: [64, 64] # Channel/Features sizes transitioning between stage segments
